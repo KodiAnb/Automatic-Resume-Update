@@ -1,8 +1,8 @@
 #!/bin/bash
 
-LOCAL="$HOME/Documents/Purdue/CS19300/ResumeChecker"
-DRIVE="$HOME/Library/CloudStorage/GoogleDrive-kodianbara@gmail.com"
-
+LOCAL="$HOME/Documents/Resumes:CoverLetter"
+DRIVE="$HOME/Library/CloudStorage/GoogleDrive-kodianbara@gmail.com/My Drive/KodiResume"
+DOWNLOADS="$HOME/Downloads"
 
 
 archive_resume() {
@@ -27,5 +27,27 @@ archive_resume() {
   echo "Archived to $archive"
 }
 
+shopt -s nullglob nocaseglob
+
+NEW=""
+for f in "$DOWNLOADS"/kodiresume*.pdf; do
+  if [ -z "$NEW" ] || [ "$f" -nt "$NEW" ]; then
+    NEW="$f"
+  fi
+done
+
+if [ -z "$NEW" ]; then
+  echo "No new resume in $DOWNLOADS, nothing to do."
+  exit 0
+fi
+
 archive_resume "$LOCAL"
 archive_resume "$DRIVE"
+
+if cp "$NEW" "$LOCAL/KodiResume.pdf" && cp "$NEW" "$DRIVE/KodiResume.pdf"; then
+  rm "$NEW"
+  echo "Updated resume from $NEW"
+else
+  echo "Copy failed, leaving $NEW in place." >&2
+  exit 1
+fi
