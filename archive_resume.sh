@@ -1,10 +1,16 @@
 #!/bin/bash
 
-LOCAL="$HOME/Documents/Resumes:CoverLetter"
+# Local folder where resumes are stored
+LOCAL="$HOME/Documents/Resumes:CoverLetter" 
+ #same thing for on drive
 DRIVE="$HOME/Library/CloudStorage/GoogleDrive-kodianbara@gmail.com/My Drive/KodiResume"
-DOWNLOADS="$HOME/Downloads"
+# Folder where new downloads land
+DOWNLOADS="$HOME/Downloads" 
 
 
+notify() {
+  osascript -e "display notification \"$1\" with title \"Resume script\""
+}
 archive_resume() {
   local folder="$1"
   local current="$folder/KodiResume.pdf"
@@ -18,7 +24,6 @@ archive_resume() {
   date_str=$(stat -f "%Sm" -t "%Y-%m-%d" "$current")
   local archive="$folder/KodiResume_$date_str.pdf"
 
-  # Don't overwrite an existing archive from the same day
   if [ -e "$archive" ]; then
     archive="$folder/KodiResume_${date_str}_$(date +%H%M%S).pdf"
   fi
@@ -26,6 +31,8 @@ archive_resume() {
   mv "$current" "$archive"
   echo "Archived to $archive"
 }
+
+
 
 shopt -s nullglob nocaseglob
 
@@ -44,10 +51,14 @@ fi
 archive_resume "$LOCAL"
 archive_resume "$DRIVE"
 
+
 if cp "$NEW" "$LOCAL/KodiResume.pdf" && cp "$NEW" "$DRIVE/KodiResume.pdf"; then
   rm "$NEW"
   echo "Updated resume from $NEW"
+  notify "Resume updated in local folder and Drive."
+
 else
   echo "Copy failed, leaving $NEW in place." >&2
+  notify "Copy failed. Your download was left in Downloads."
   exit 1
 fi
