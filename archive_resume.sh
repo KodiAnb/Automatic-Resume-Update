@@ -7,7 +7,9 @@ DRIVE="$HOME/Library/CloudStorage/GoogleDrive-kodianbara@gmail.com/My Drive/Kodi
 # Folder where new downloads land
 DOWNLOADS="$HOME/Downloads" 
 
-
+log() {
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1"
+}
 notify() {
   osascript -e "display notification \"$1\" with title \"Resume script\""
 }
@@ -54,11 +56,11 @@ archive_resume "$DRIVE"
 
 if cp "$NEW" "$LOCAL/KodiResume.pdf" && cp "$NEW" "$DRIVE/KodiResume.pdf"; then
   rm "$NEW"
-  echo "Updated resume from $NEW"
+  log "Updated resume from $NEW"
   notify "Resume updated in local folder and Drive."
 
 else
-  echo "Copy failed, leaving $NEW in place." >&2
+  log "Copy failed, leaving $NEW in place." >&2
   notify "Copy failed. Your download was left in Downloads."
   exit 1
 fi
