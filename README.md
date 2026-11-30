@@ -19,7 +19,7 @@ How to Use:
 - Copy the plist into LaunchAgents
    - Run "mkdir -p ~/Library/LaunchAgents"
    - Copy the plist file "cp com.YOURNAME.resume.plist ~/Library/LaunchAgents/"
-   - Open the file to edit the comments "open -e ~/Library/LaunchAgents/com.kodi.resume.plist"
+   - Open the file to edit the comments "open -e ~/Library/LaunchAgents/com.YOURNAME.resume.plist"
 - Run "plutil ~/Library/LaunchAgents/com.YOURNAME.resume.plist" terminal
 - Should print ok
 - Run "launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.YOURNAME.resume.plist" in your terminal
