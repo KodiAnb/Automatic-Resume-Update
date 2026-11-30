@@ -27,3 +27,9 @@ How to Use:
 - Should list com.YOURNAME.resume.
 - Grant Full Disk Access: On MacOS  - System Settings -> Privacy & Security -> Full Disk Access -> add /bin/bash
 - Grant Notifications
+
+[] Rename Old Resume Files to "Name" + Date
+[] Replicate the Same in Google Drive
+[x] Run when it goes into Resume Folder INSTEAD runs in Downloads
+[x] Add to Linkedin
+[x] Add to Github
