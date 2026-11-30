@@ -1,11 +1,13 @@
 #!/bin/bash
 
-# Local folder where resumes are stored
-LOCAL="$HOME/Documents/Resumes:CoverLetter" 
+#Name of your resume
+RESUME_NAME="KodiResume"
+# Local PATH folder where resumes are stored
+LOCAL="$HOME/" 
  #same thing for on drive
-DRIVE="$HOME/Library/CloudStorage/GoogleDrive-kodianbara@gmail.com/My Drive/KodiResume"
+DRIVE="$HOME/"
 # Folder where new downloads land
-DOWNLOADS="$HOME/Downloads" 
+DOWNLOADS="$HOME/" 
 
 log() {
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1"
@@ -15,19 +17,19 @@ notify() {
 }
 archive_resume() {
   local folder="$1"
-  local current="$folder/KodiResume.pdf"
+  local current="$folder/$RESUME_NAME.pdf"
 
   if [ ! -f "$current" ]; then
-    echo "No KodiResume.pdf in $folder, skipping."
+    echo "No $RESUME_NAME.pdf in $folder, skipping."
     return
   fi
 
   local date_str
   date_str=$(stat -f "%Sm" -t "%Y-%m-%d" "$current")
-  local archive="$folder/KodiResume_$date_str.pdf"
+  local archive="$folder/${RESUME_NAME}_$date_str.pdf"
 
   if [ -e "$archive" ]; then
-    archive="$folder/KodiResume_${date_str}_$(date +%H%M%S).pdf"
+    archive="$folder/${RESUME_NAME}_${date_str}_$(date +%H%M%S).pdf"
   fi
 
   mv "$current" "$archive"
@@ -39,7 +41,7 @@ archive_resume() {
 shopt -s nullglob nocaseglob
 
 NEW=""
-for f in "$DOWNLOADS"/kodiresume*.pdf; do
+for f in "$DOWNLOADS"/$RESUME_NAME*.pdf; do
   if [ -z "$NEW" ] || [ "$f" -nt "$NEW" ]; then
     NEW="$f"
   fi
@@ -54,7 +56,7 @@ archive_resume "$LOCAL"
 archive_resume "$DRIVE"
 
 
-if cp "$NEW" "$LOCAL/KodiResume.pdf" && cp "$NEW" "$DRIVE/KodiResume.pdf"; then
+if cp "$NEW" "$LOCAL/$RESUME_NAME.pdf" && cp "$NEW" "$DRIVE/$RESUME_NAME.pdf"; then
   rm "$NEW"
   log "Updated resume from $NEW"
   notify "Resume updated in local folder and Drive."
